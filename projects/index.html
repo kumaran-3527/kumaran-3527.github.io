@@ -137,15 +137,16 @@
                   <div class="card-kpi-val">1.42 / 2.29 cm</div>
                 </div>
                 <div class="card-kpi-cell">
-                  <div class="card-kpi-label">TUM Synthesis</div>
-                  <div class="card-kpi-val">19.34 dB PSNR</div>
+                  <div class="card-kpi-label">TUM Synthesis (Updated)</div>
+                  <div class="card-kpi-val">22.33 dB PSNR</div>
                 </div>
               </div>
 
               <div id="details-scout" class="detail-drawer">
                 <ul>
                   <li><strong>Tracking Uncertainty Adapter (TUA):</strong> Low-rank adaptation (LoRA) over the shared MUNet trained on multi-view feature consistency so tracking uncertainty does not depend solely on 3DGS reconstruction quality.</li>
-                  <li><strong>Spatially Adaptive Prior:</strong> Prevents static-region uncertainty inflation during fast camera motion, improving tracking on TUM (1.42 cm), Bonn (2.29 cm), and view synthesis (19.34 dB PSNR).</li>
+                  <li><strong>Spatially Adaptive Prior:</strong> Prevents static-region uncertainty inflation during fast camera motion, improving tracking on TUM (1.42 cm), Bonn (2.29 cm), and view synthesis (22.33 dB PSNR, 0.824 SSIM, 0.158 LPIPS, updated eval).</li>
+                  <li><strong>Runtime &amp; Memory (Updated):</strong> Runs at 1.60 FPS overall (6.66 FPS tracking, 2.11 FPS mapping) with 6.68 GiB peak VRAM across all 9 TUM dynamic sequences on an RTX 4090, vs. 1.06 FPS and 6.87 GiB for WildGS-SLAM.</li>
                 </ul>
                 <div class="plot-thumbs">
                   <button type="button" class="plot-thumb-btn" data-lightbox-src="../assets/images/projects/scout-slam-sys-overview.png" data-lightbox-title="SCOUT-SLAM: System Overview">
