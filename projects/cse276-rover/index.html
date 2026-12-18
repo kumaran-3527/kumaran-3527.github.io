@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Rover EKF-SLAM &amp; Navigation (CSE 276A) - Kumaran Karthik</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Top Fixed Navigation -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="../../index.html" class="brand-link">Kumaran Karthik</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="masthead__menu-item selected">
+            <a href="../index.html" class="nav-link">Projects</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../../publications/index.html" class="nav-link">Publications</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../../cv/index.html" class="nav-link">CV</a>
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item">
+            <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle color theme">
+              <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+              <span id="theme-label" class="theme-btn-label">Light</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main class="project-page-wrap">
+
+    <!-- Header & Hardware Arena Photo -->
+    <section class="project-hero">
+      <div class="project-hero-body">
+        <div class="type-row">
+          <span class="type-badge type-primary">CSE 276A · UC San Diego</span>
+          <span class="type-badge type-neutral">ROS 2 Jazzy</span>
+          <span class="type-badge type-neutral">EKF-SLAM</span>
+        </div>
+        <h1 class="project-title">Autonomous Mobile Robot EKF-SLAM, Planning &amp; Coverage</h1>
+        <div class="project-authors">
+          <strong>Kumaran Karthik</strong>, Soham Lokhande · UC San Diego, CSE 276A (Introduction to Robotics)
+        </div>
+        <div class="project-affil">
+          Qualcomm Rubik Pi · Sony IMX219 (720p, 10 Hz) · Encoder-less Skid-Steer Rover · Oct – Dec 2026
+        </div>
+
+        <div class="action-row">
+          <a href="#demos" class="pill-btn pill-btn--primary">
+            <i class="fa-solid fa-circle-play"></i>Hardware Videos
+          </a>
+          <a href="https://github.com/lokhandesoham/CSE276Robot" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fab fa-github"></i>Code
+          </a>
+          <a href="https://youtube.com/shorts/by9xCM4dxE4" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fa-solid fa-play"></i>Planner Short
+          </a>
+          <a href="../index.html" class="pill-btn">
+            <i class="fa-solid fa-arrow-left"></i>Back to Projects
+          </a>
+        </div>
+      </div>
+
+      <div class="project-hero-banner" style="background: #2c2b29;">
+        <img
+          src="../../assets/images/projects/ekf-slam-thumbnail.png"
+          alt="Physical skid-steer rover inside the 8x8 ft AprilTag arena"
+          data-lightbox-src="../../assets/images/projects/ekf-slam-thumbnail.png"
+          data-lightbox-title="Qualcomm Rubik Pi Rover in 8x8 ft AprilTag Arena"
+        >
+      </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Best-Fit Map Error</div>
+        <div class="kpi-tile-val">3.8–5.5 cm</div>
+        <div class="kpi-tile-sub">Octagon (3.8 cm) and Square (5.5 cm)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Uncertainty Drop</div>
+        <div class="kpi-tile-val">−75% to −77%</div>
+        <div class="kpi-tile-sub">Mean landmark σ: 16.1 to 4.0 cm</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Obstacle Planning</div>
+        <div class="kpi-tile-val">1.9–4.3 cm</div>
+        <div class="kpi-tile-sub">Estimated goal error (2.63 m vs. 2.88 m)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Coverage Sweep</div>
+        <div class="kpi-tile-val">9.02 m</div>
+        <div class="kpi-tile-sub">7/7 waypoints, 0 boundary violations</div>
+      </div>
+    </section>
+
+    <!-- Overview & Modules -->
+    <section class="project-section">
+      <h2>Hardware &amp; Navigation Stack</h2>
+      <p class="page-lead" style="margin-bottom: 1.15rem;">
+        Built a visual localization, SLAM, path planning, and area coverage stack in <strong>ROS 2 Jazzy</strong> on a physical <strong>encoder-less skid-steer rover</strong> powered by a <strong>Qualcomm Rubik Pi</strong> and a calibrated <strong>Sony IMX219</strong> monocular camera streaming compressed 1280×720 frames at 10 Hz into <code>apriltag_ros</code>.
+      </p>
+      <div class="contrib-grid">
+        <div class="contrib-card">
+          <h3>1. Full-Covariance 2D EKF-SLAM</h3>
+          <p>Implemented in NumPy tracking robot pose and 3-DOF landmark states <code>(x, y, face normal)</code> with Joseph-form covariance updates, 99.9% χ² Mahalanobis outlier gating, and covariance-inflation recovery.</p>
+        </div>
+        <div class="contrib-card">
+          <h3>2. Collision-Free Motion Planning</h3>
+          <p>Implemented two offline planners with 0.13 m robot-radius obstacle inflation: a max-safety occupancy-grid planner (multi-source BFS clearance + weighted Dijkstra + line-of-sight pruning) and a min-distance visibility-graph planner.</p>
+        </div>
+        <div class="contrib-card">
+          <h3>3. Subsumption Coverage Control</h3>
+          <p>Built a boustrophedon sweep planner paired with a 3-layer ROS 2 subsumption controller (virtual boundary avoidance, active tag reacquisition, and waypoint advance) backed by a 3σ localization bound.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Table -->
+    <section class="project-section">
+      <h2>3-Loop EKF-SLAM Convergence (Evaluated Against Ground Truth)</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Trajectory (8×8 ft Arena)</th>
+              <th>Loop 1 Mean σ</th>
+              <th>Loop 3 Mean σ</th>
+              <th>Uncertainty Reduction</th>
+              <th>Final Best-Fit Map Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Square Path (3 Loops)</td>
+              <td>22.1 cm</td>
+              <td>5.1 cm</td>
+              <td>−76.9%</td>
+              <td>5.5 cm</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Octagon Path (3 Loops)</td>
+              <td>16.1 cm</td>
+              <td>4.0 cm</td>
+              <td>−75.2%</td>
+              <td>3.8 cm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Figures -->
+    <section class="project-section">
+      <h2>Hardware Run Plots (Click to Enlarge)</h2>
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/rover_octagon_map.png" alt="3-loop EKF-SLAM octagon trajectory and landmark map" data-lightbox-src="../../assets/images/projects/rover_octagon_map.png" data-lightbox-title="3-Loop EKF-SLAM Octagon Map vs. Ground Truth">
+          <figcaption><strong>EKF-SLAM Octagon Map:</strong> Estimated 3-loop trajectory and 95% landmark covariance ellipses compared against measured ground truth (3.8 cm best-fit error).</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/rover_covariance_ellipses.png" alt="Per-landmark 95% covariance ellipse shrinkage across 3 loops" data-lightbox-src="../../assets/images/projects/rover_covariance_ellipses.png" data-lightbox-title="Landmark 95% Covariance Shrinkage Across Loops 1 to 3">
+          <figcaption><strong>Loop-Closure Convergence:</strong> Per-tag 95% covariance ellipses shrink by roughly 75% after loop closure reconnects to initial landmarks.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/rover_coverage_sweep.png" alt="9.02 m boustrophedon coverage run trajectory" data-lightbox-src="../../assets/images/projects/rover_coverage_sweep.png" data-lightbox-title="HW5 Boustrophedon Coverage Run (9.02 m, 7/7 Waypoints)">
+          <figcaption><strong>Coverage Run:</strong> 4-lane S-shaped sweep completed in 199 s (9.02 m driven vs. 8.69 m plan) with zero virtual-boundary violations.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/rover_subsumption.png" alt="3-layer subsumption control flow diagram" data-lightbox-src="../../assets/images/projects/rover_subsumption.png" data-lightbox-title="3-Layer ROS 2 Subsumption Control Flow">
+          <figcaption><strong>Subsumption Architecture:</strong> Priority arbitration between virtual boundary recovery, active tag search, and waypoint tracking.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Embedded Hardware Run Videos -->
+    <section id="demos" class="project-section">
+      <h2>Hardware Demo Videos</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/rYXbL4v2K-0"
+              title="CSE 276A EKF-SLAM Octagon Run"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-caption">
+            <span>3-Loop EKF-SLAM (Octagon)</span>
+            <a href="https://youtu.be/rYXbL4v2K-0" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/2wke1Ui3-yY"
+              title="CSE 276A Autonomous Coverage Sweep"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-caption">
+            <span>Subsumption Coverage Sweep (9.02 m)</span>
+            <a href="https://youtu.be/2wke1Ui3-yY" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <div class="page__footer">
+    <footer>
+      <ul class="footer-links">
+        <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+        <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+      </ul>
+      <div>&copy; 2026 Kumaran Karthik</div>
+    </footer>
+  </div>
+
+</body>
+</html>

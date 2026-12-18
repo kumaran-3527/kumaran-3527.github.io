@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Kumaran Karthik</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Top Fixed Navigation -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="../index.html" class="brand-link">Kumaran Karthik</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../projects/index.html" class="nav-link">Projects</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../publications/index.html" class="nav-link">Publications</a>
+          </li>
+          <li class="masthead__menu-item selected">
+            <a href="index.html" class="nav-link">CV</a>
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item">
+            <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle color theme">
+              <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+              <span id="theme-label" class="theme-btn-label">Light</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Two-Column Content -->
+  <div id="main" role="main">
+
+    <!-- Left Profile Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-card" itemscope itemtype="http://schema.org/Person">
+        <div class="profile-top">
+          <div class="author__avatar-wrap">
+            <img src="../assets/images/profile.svg" alt="Kumaran Karthik">
+          </div>
+          <div class="author__identity">
+            <h3 class="author__name" itemprop="name">Kumaran Karthik</h3>
+            <p class="author__role">M.S. ECE (Robotics &amp; Control)<br>UC San Diego · ERL</p>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div>
+            <span class="stat-val">7</span>
+            <span class="stat-lbl">Projects</span>
+          </div>
+          <div>
+            <span class="stat-val">2</span>
+            <span class="stat-lbl">Papers</span>
+          </div>
+        </div>
+        <ul class="author__urls">
+          <li><i class="fa-solid fa-location-dot icon-pad" aria-hidden="true"></i><span>San Diego, CA</span></li>
+          <li><i class="fa-solid fa-building-columns icon-pad" aria-hidden="true"></i><span>UC San Diego</span></li>
+          <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-fw fa-envelope icon-pad" aria-hidden="true"></i>kukarthik@ucsd.edu</a></li>
+          <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-fw fa-github icon-pad" aria-hidden="true"></i>GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=UfbbP5QAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar icon-pad"></i>Google Scholar</a></li>
+          <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-fw fa-linkedin icon-pad" aria-hidden="true"></i>LinkedIn</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Right CV Column -->
+    <main class="content-col">
+
+      <section class="page-hero">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+          <h1 class="page-title" style="margin-bottom: 0;">Curriculum Vitae</h1>
+          <div class="action-row">
+            <a href="../files/Kumaran_Karthik_CV.pdf" download class="pill-btn pill-btn--primary">
+              <i class="fa-solid fa-file-pdf"></i>Download PDF
+            </a>
+            <a href="../files/Kumaran_Karthik_CV.pdf" target="_blank" rel="noopener" class="pill-btn">
+              <i class="fa-solid fa-up-right-from-square"></i>Open in New Tab
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Lab Summary -->
+      <section class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Graduate</div>
+          <div class="kpi-tile-val">UC San Diego</div>
+          <div class="kpi-tile-sub">M.S. ECE (Robotics &amp; Control), 2028</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Undergraduate</div>
+          <div class="kpi-tile-val">IIT Madras</div>
+          <div class="kpi-tile-sub">B.Tech Aerospace Eng.</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Research Labs</div>
+          <div class="kpi-tile-val">ERL &amp; AIRL</div>
+          <div class="kpi-tile-sub">UCSD (Atanasov) · IISc (Sundaram)</div>
+        </div>
+      </section>
+
+      <!-- Embedded PDF -->
+      <section class="cv-frame-card">
+        <iframe src="../files/Kumaran_Karthik_CV.pdf" class="cv-iframe" title="Kumaran Karthik Curriculum Vitae">
+          <p style="padding: 1.5rem;">Your browser does not support embedded PDFs. <a href="../files/Kumaran_Karthik_CV.pdf">Download the CV PDF here</a>.</p>
+        </iframe>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div class="page__footer">
+    <footer>
+      <ul class="footer-links">
+        <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+        <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+      </ul>
+      <div>&copy; 2026 Kumaran Karthik</div>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications - Kumaran Karthik</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Top Fixed Navigation -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="../index.html" class="brand-link">Kumaran Karthik</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../projects/index.html" class="nav-link">Projects</a>
+          </li>
+          <li class="masthead__menu-item selected">
+            <a href="index.html" class="nav-link">Publications</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../cv/index.html" class="nav-link">CV</a>
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item">
+            <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle color theme">
+              <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+              <span id="theme-label" class="theme-btn-label">Light</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Two-Column Content -->
+  <div id="main" role="main">
+
+    <!-- Left Profile Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-card" itemscope itemtype="http://schema.org/Person">
+        <div class="profile-top">
+          <div class="author__avatar-wrap">
+            <img src="../assets/images/profile.svg" alt="Kumaran Karthik">
+          </div>
+          <div class="author__identity">
+            <h3 class="author__name" itemprop="name">Kumaran Karthik</h3>
+            <p class="author__role">M.S. ECE (Robotics &amp; Control)<br>UC San Diego · ERL</p>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div>
+            <span class="stat-val">7</span>
+            <span class="stat-lbl">Projects</span>
+          </div>
+          <div>
+            <span class="stat-val">2</span>
+            <span class="stat-lbl">Papers</span>
+          </div>
+        </div>
+        <ul class="author__urls">
+          <li><i class="fa-solid fa-location-dot icon-pad" aria-hidden="true"></i><span>San Diego, CA</span></li>
+          <li><i class="fa-solid fa-building-columns icon-pad" aria-hidden="true"></i><span>UC San Diego</span></li>
+          <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-fw fa-envelope icon-pad" aria-hidden="true"></i>kukarthik@ucsd.edu</a></li>
+          <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-fw fa-github icon-pad" aria-hidden="true"></i>GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=UfbbP5QAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar icon-pad"></i>Google Scholar</a></li>
+          <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-fw fa-linkedin icon-pad" aria-hidden="true"></i>LinkedIn</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Right Publications Column -->
+    <main class="content-col">
+
+      <section class="page-hero">
+        <h1 class="page-title">Publications</h1>
+        <p class="page-lead">
+          You can also find my papers on <a href="https://scholar.google.com/citations?user=UfbbP5QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.
+        </p>
+      </section>
+
+      <section class="pub-stack">
+
+        <!-- SCOUT-SLAM -->
+        <article class="pub-card" id="pub-scout">
+          <div class="pub-card-top">
+            <div class="type-row">
+              <span class="type-badge type-emerald">IEEE/CVF WACV 2027 · Accepted</span>
+              <span class="type-badge type-teal">First Author</span>
+              <span class="type-badge type-indigo">1.42 cm ATE</span>
+            </div>
+          </div>
+          <h2 class="pub-card-title">
+            <a href="https://kumaran-3527.github.io/scout-slam-page/" target="_blank" rel="noopener">SCOUT-SLAM: Structurally-Coupled Dual Uncertainty-Aware 3DGS SLAM in the Wild</a>
+          </h2>
+          <p class="pub-authors"><strong>Kumaran Karthik</strong>, P. S. Jois, Suresh Sundaram</p>
+          <p class="pub-venue">Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2027</p>
+          <p class="pub-abstract">
+            A monocular 3D Gaussian Splatting SLAM pipeline that couples self-supervised DINOv2 (LoRA) multi-view semantic feature consistency with 3DGS geometric rendering uncertainty and Metric3Dv2 depth priors in Differentiable Dense Bundle Adjustment, achieving 1.42 cm ATE and static scene maps in dynamic environments without closed-set labels.
+          </p>
+          <div class="action-row">
+            <a href="https://kumaran-3527.github.io/scout-slam-page/" target="_blank" rel="noopener" class="pill-btn pill-btn--primary">Project Page</a>
+            <a href="https://arxiv.org/abs/2609.14634" target="_blank" rel="noopener" class="pill-btn"><i class="ai ai-arxiv"></i>arXiv</a>
+            <a href="https://github.com/kumaran-3527/SCOUT-SLAM" target="_blank" rel="noopener" class="pill-btn"><i class="fab fa-github"></i>Code</a>
+            <a href="https://www.youtube.com/watch?v=tVIznDi280c" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-play"></i>Demo 1</a>
+            <a href="https://youtu.be/DRLdBMxWgSQ" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-play"></i>Demo 2</a>
+            <button type="button" class="pill-btn" data-toggle-target="bib-scout-drawer" data-label-closed="BibTeX" data-label-open="Hide BibTeX">BibTeX</button>
+          </div>
+          <div id="bib-scout-drawer" class="detail-drawer">
+            <div class="bibtex-wrap">
+              <button type="button" class="copy-btn" data-copy-target="bib-scout-pre">Copy</button>
+              <pre id="bib-scout-pre" class="bibtex">@inproceedings{karthik2027scoutslam,
+  title     = {SCOUT-SLAM: Structurally-Coupled Dual Uncertainty-Aware 3DGS SLAM in the Wild},
+  author    = {Karthik, Kumaran and Jois, P. S. and Sundaram, Suresh},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARE -->
+        <article class="pub-card pub-card--amber" id="pub-care">
+          <div class="pub-card-top">
+            <div class="type-row">
+              <span class="type-badge type-amber">ICRA 2027 · Under Review</span>
+              <span class="type-badge type-indigo">Multi-Agent Planning</span>
+            </div>
+          </div>
+          <h2 class="pub-card-title">
+            <a href="../projects/index.html#care">CARE: Communication-Free Planning Using Adaptive Regions of Engagement for Perimeter Defense</a>
+          </h2>
+          <p class="pub-authors">P. Vijay, V. Gurumurthy, V. Vaidya, S. Singhal, S. Velhal, <strong>Kumaran Karthik</strong>, J. Keshavan, Suresh Sundaram</p>
+          <p class="pub-venue">Under review at the IEEE International Conference on Robotics and Automation (ICRA), 2027</p>
+          <p class="pub-abstract">
+            A decentralized, communication-free multi-agent perimeter defense framework that dynamically partitions interception zones via Adaptive Regions of Engagement (ARE) without inter-agent communication links.
+          </p>
+          <div class="action-row">
+            <a href="../projects/index.html#care" class="pill-btn"><i class="fa-solid fa-diagram-project"></i>View Project</a>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div class="page__footer">
+    <footer>
+      <ul class="footer-links">
+        <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+        <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+      </ul>
+      <div>&copy; 2026 Kumaran Karthik</div>
+    </footer>
+  </div>
+
+</body>
+</html>

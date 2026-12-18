@@ -1,0 +1,23 @@
+# OS and editor metadata
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# LaTeX / Overleaf source folders and files not used by the website
+**/_CRP__SCOUT_SLAM__Structurally_Coupled_Dual_Uncertainty_Aware_3DGS_SLAM_in_the_Wild/
+_CRP__SCOUT_SLAM__Structurally_Coupled_Dual_Uncertainty_Aware_3DGS_SLAM_in_the_Wild/
+main-qr.tex
+*.tex
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Unused / superseded image copies (website uses scout-slam-cover.png, ekf-slam-thumbnail.png, and final paper plots)
+assets/images/projects/scout-slam-thubmnail image.png
+assets/images/projects/ekf-slam-thumbail.png
+assets/images/projects/dppo_benchmark.png

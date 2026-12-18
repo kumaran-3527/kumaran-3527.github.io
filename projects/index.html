@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Kumaran Karthik</title>
+  <meta name="description" content="Robotics, 3D Vision, Visual SLAM, Diffusion Policy RL, and ML projects by Kumaran Karthik.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Top Fixed Navigation -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="../index.html" class="brand-link">Kumaran Karthik</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="masthead__menu-item selected">
+            <a href="index.html" class="nav-link">Projects</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../publications/index.html" class="nav-link">Publications</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../cv/index.html" class="nav-link">CV</a>
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item">
+            <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle color theme">
+              <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+              <span id="theme-label" class="theme-btn-label">Light</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Two-Column Content -->
+  <div id="main" role="main">
+
+    <!-- Left Profile Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-card" itemscope itemtype="http://schema.org/Person">
+        <div class="profile-top">
+          <div class="author__avatar-wrap">
+            <img src="../assets/images/profile.svg" alt="Kumaran Karthik">
+          </div>
+          <div class="author__identity">
+            <h3 class="author__name" itemprop="name">Kumaran Karthik</h3>
+            <p class="author__role">M.S. ECE (Robotics &amp; Control)<br>UC San Diego · ERL</p>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div>
+            <span class="stat-val">7</span>
+            <span class="stat-lbl">Projects</span>
+          </div>
+          <div>
+            <span class="stat-val">2</span>
+            <span class="stat-lbl">Papers</span>
+          </div>
+        </div>
+        <ul class="author__urls">
+          <li><i class="fa-solid fa-location-dot icon-pad" aria-hidden="true"></i><span>San Diego, CA</span></li>
+          <li><i class="fa-solid fa-building-columns icon-pad" aria-hidden="true"></i><span>UC San Diego</span></li>
+          <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-fw fa-envelope icon-pad" aria-hidden="true"></i>kukarthik@ucsd.edu</a></li>
+          <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-fw fa-github icon-pad" aria-hidden="true"></i>GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=UfbbP5QAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar icon-pad"></i>Google Scholar</a></li>
+          <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-fw fa-linkedin icon-pad" aria-hidden="true"></i>LinkedIn</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Right Projects Column -->
+    <main class="content-col">
+
+      <!-- Page Header + Filter Bar -->
+      <section class="page-hero">
+        <h1 class="page-title">Projects</h1>
+        <p class="page-lead">
+          Research, graduate coursework, and industry projects in 3D vision, SLAM, reinforcement learning, and mobile robotics.
+        </p>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-pill is-active" data-filter-cat="all">All (7)</button>
+            <button type="button" class="filter-pill" data-filter-cat="research">Research (3)</button>
+            <button type="button" class="filter-pill" data-filter-cat="course">Coursework (2)</button>
+            <button type="button" class="filter-pill" data-filter-cat="industry">Industry (2)</button>
+          </div>
+          <span id="project-count" class="filter-count">7 of 7 projects</span>
+        </div>
+      </section>
+
+      <!-- 2-Column Project Card Grid -->
+      <section class="project-grid" aria-label="Projects">
+
+        <!-- #01 SCOUT-SLAM -->
+        <article class="project-card" id="scout-slam" data-category="research">
+          <div>
+            <div class="card-banner">
+              <div class="card-banner-chips">
+                <span class="card-id-chip">#01</span>
+              </div>
+              <img src="../assets/images/projects/scout-slam-cover.png" alt="SCOUT-SLAM static 3DGS reconstruction and dual uncertainty maps" class="card-banner-img">
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-top">
+                <div class="type-row">
+                  <span class="type-badge type-teal">3DGS SLAM</span>
+                  <span class="type-badge type-emerald">IEEE/CVF WACV 2027</span>
+                </div>
+                <span class="card-date">2025 – 2026</span>
+              </div>
+
+              <h2 class="card-title">
+                <a href="https://kumaran-3527.github.io/scout-slam-page/" target="_blank" rel="noopener">SCOUT-SLAM: Dual Uncertainty-Aware 3DGS SLAM in the Wild</a>
+              </h2>
+              <p class="card-venue">IISc AIRL · Accepted at IEEE/CVF WACV 2027</p>
+
+              <p class="card-summary">
+                Monocular 3D Gaussian Splatting SLAM combining LoRA-adapted DINOv2 multi-view feature inconsistency with geometric rendering uncertainty and Metric3Dv2 depth priors in Dense Bundle Adjustment.
+              </p>
+
+              <div class="card-kpi-bar">
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">TUM / Bonn ATE</div>
+                  <div class="card-kpi-val">1.42 / 2.29 cm</div>
+                </div>
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">TUM Synthesis</div>
+                  <div class="card-kpi-val">19.34 dB PSNR</div>
+                </div>
+              </div>
+
+              <div id="details-scout" class="detail-drawer">
+                <ul>
+                  <li><strong>Tracking Uncertainty Adapter (TUA):</strong> Low-rank adaptation (LoRA) over the shared MUNet trained on multi-view feature consistency so tracking uncertainty does not depend solely on 3DGS reconstruction quality.</li>
+                  <li><strong>Spatially Adaptive Prior:</strong> Prevents static-region uncertainty inflation during fast camera motion, improving tracking on TUM (1.42 cm), Bonn (2.29 cm), and view synthesis (19.34 dB PSNR).</li>
+                </ul>
+                <div class="plot-thumbs">
+                  <button type="button" class="plot-thumb-btn" data-lightbox-src="../assets/images/projects/scout-slam-sys-overview.png" data-lightbox-title="SCOUT-SLAM: System Overview">
+                    <img src="../assets/images/projects/scout-slam-sys-overview.png" alt="SCOUT-SLAM system overview">
+                    <span class="plot-thumb-caption">System Overview</span>
+                  </button>
+                  <button type="button" class="plot-thumb-btn" data-lightbox-src="../assets/images/projects/scout-slam-cover.png" data-lightbox-title="SCOUT-SLAM: Qualitative Results">
+                    <img src="../assets/images/projects/scout-slam-cover.png" alt="SCOUT-SLAM cover comparison">
+                    <span class="plot-thumb-caption">Qualitative Results</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tech-tag">PyTorch</span>
+              <span class="tech-tag">3DGS</span>
+              <span class="tech-tag">DROID-SLAM</span>
+              <span class="tech-tag">DINOv2 LoRA</span>
+              <span class="tech-tag">Metric3Dv2</span>
+            </div>
+            <div class="action-row">
+              <a href="https://kumaran-3527.github.io/scout-slam-page/" target="_blank" rel="noopener" class="pill-btn pill-btn--primary">Project Page</a>
+              <a href="https://arxiv.org/abs/2609.14634" target="_blank" rel="noopener" class="pill-btn"><i class="ai ai-arxiv"></i>arXiv</a>
+              <a href="https://github.com/kumaran-3527/SCOUT-SLAM" target="_blank" rel="noopener" class="pill-btn"><i class="fab fa-github"></i>Code</a>
+              <a href="https://www.youtube.com/watch?v=tVIznDi280c" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-play"></i>Demo</a>
+              <button type="button" class="pill-btn" data-toggle-target="details-scout" data-label-closed="Details" data-label-open="Hide">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- #02 Recovery-Aware DPPO (ECE 285) -->
+        <article class="project-card" id="dppo-recovery" data-category="course">
+          <div>
+            <div class="card-banner">
+              <div class="card-banner-chips">
+                <span class="card-id-chip">#02</span>
+              </div>
+              <img src="../assets/images/projects/dppo_demo_filmstrip.png" alt="Recovery-Aware DPPO rollout comparison on Franka Panda arm" class="card-banner-img">
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-top">
+                <div class="type-row">
+                  <span class="type-badge type-indigo">Diffusion RL</span>
+                  <span class="type-badge type-teal">ECE 285</span>
+                </div>
+                <span class="card-date">Oct – Dec 2026</span>
+              </div>
+
+              <h2 class="card-title">
+                <a href="dppo-recovery/index.html">Recovery-Aware RL Fine-Tuning of Diffusion Policies (DPPO)</a>
+              </h2>
+              <p class="card-venue">UC San Diego · ECE 285 (Deep Generative Models)</p>
+
+              <p class="card-summary">
+                Fine-tuned a 100-step 1D U-Net Diffusion Policy (65.8M params) on a 7-DoF Franka Panda arm using DPPO over the tail denoising chain (k = 1..10), a closed-form KL anchor, and 40/60 disturbance-stratified rollouts.
+              </p>
+
+              <div class="card-kpi-bar">
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Held-Out Pre-Grasp</div>
+                  <div class="card-kpi-val">89.5 → 99.0%</div>
+                </div>
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Grid / Nominal</div>
+                  <div class="card-kpi-val">+16.0 pp · 100%</div>
+                </div>
+              </div>
+
+              <div id="details-dppo" class="detail-drawer">
+                <ul>
+                  <li><strong>Nested-MDP PPO:</strong> Updated the last 10 denoising steps using clipped PPO, shared GAE advantages, and a closed-form KL anchor to frozen θ₀ with sparse and potential-shaped dense rewards.</li>
+                  <li><strong>Disjoint OOD Tests (N=1,000):</strong> Held-out approach rose from 76.5% to 84.0% (+7.5 pp) and pre-grasp reached 99.0% (+9.5 pp, Pareto 94.9 vs. 89.4 pretrained).</li>
+                </ul>
+                <div class="plot-thumbs">
+                  <button type="button" class="plot-thumb-btn" data-lightbox-src="../assets/images/projects/dppo_heatmap_approach.png" data-lightbox-title="ECE 285: Approaching Spatial Recovery Heatmaps (+16.0 pp sparse)">
+                    <img src="../assets/images/projects/dppo_heatmap_approach.png" alt="Approaching OOD recovery heatmaps">
+                    <span class="plot-thumb-caption">Spatial Heatmaps (+16.0 pp)</span>
+                  </button>
+                  <button type="button" class="plot-thumb-btn" data-lightbox-src="../assets/images/projects/dppo_action_ood.png" data-lightbox-title="ECE 285: Action-Chunk Nearest-Neighbor Distance Analysis">
+                    <img src="../assets/images/projects/dppo_action_ood.png" alt="Action distance analysis">
+                    <span class="plot-thumb-caption">Action Distance Analysis</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tech-tag">PyTorch</span>
+              <span class="tech-tag">Diffusion Policy</span>
+              <span class="tech-tag">DPPO</span>
+              <span class="tech-tag">MuJoCo</span>
+              <span class="tech-tag">Robosuite</span>
+            </div>
+            <div class="action-row">
+              <a href="dppo-recovery/index.html" class="pill-btn pill-btn--primary">Project Page</a>
+              <a href="../files/Recovery_Aware_RL_Fine_Tuning_of_Diffusion_Policies_under_Manipulation_Disturbances-3.pdf" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-file-pdf"></i>Paper</a>
+              <a href="../files/main_v5.pdf" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-display"></i>Slides</a>
+              <a href="https://youtu.be/nd6dG48eIM4" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-play"></i>Demo</a>
+              <a href="https://github.com/Akshit0601/Recovery-Aware-Diffusion-Policy-Finetuning" target="_blank" rel="noopener" class="pill-btn"><i class="fab fa-github"></i>Code</a>
+              <button type="button" class="pill-btn" data-toggle-target="details-dppo" data-label-closed="Details &amp; Plots" data-label-open="Hide">Details &amp; Plots</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- #03 Autonomous Rover EKF-SLAM (CSE 276A) -->
+        <article class="project-card" id="cse276-rover" data-category="course">
+          <div>
+            <div class="card-banner">
+              <div class="card-banner-chips">
+                <span class="card-id-chip">#03</span>
+              </div>
+              <img src="../assets/images/projects/ekf-slam-thumbnail.png" alt="Autonomous skid-steer rover in AprilTag arena" class="card-banner-photo">
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-top">
+                <div class="type-row">
+                  <span class="type-badge type-coral">ROS 2 Hardware</span>
+                  <span class="type-badge type-teal">CSE 276A</span>
+                </div>
+                <span class="card-date">Oct – Dec 2026</span>
+              </div>
+
+              <h2 class="card-title">
+                <a href="cse276-rover/index.html">Autonomous Mobile Robot EKF-SLAM, Planning &amp; Coverage</a>
+              </h2>
+              <p class="card-venue">UC San Diego · CSE 276A · Qualcomm Rubik Pi + IMX219</p>
+
+              <p class="card-summary">
+                ROS 2 Jazzy navigation stack on an encoder-less skid-steer rover: full-covariance 2D EKF-SLAM in NumPy, calibrated AprilTag localization, obstacle planners, and a 3-layer subsumption coverage controller.
+              </p>
+
+              <div class="card-kpi-bar">
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">EKF-SLAM Error</div>
+                  <div class="card-kpi-val">3.8–5.5 cm</div>
+                </div>
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Loop Closure σ</div>
+                  <div class="card-kpi-val">−75% Reduction</div>
+                </div>
+              </div>
+
+              <div id="details-rover" class="detail-drawer">
+                <ul>
+                  <li><strong>2D EKF-SLAM:</strong> Jointly estimated rover pose and 3-DOF landmark states (x, y, normal) with Joseph-form updates, 99.9% χ² Mahalanobis gating, and covariance-inflation recovery across 3-loop runs.</li>
+                  <li><strong>Planning &amp; Coverage:</strong> Implemented occupancy-grid (BFS clearance + weighted Dijkstra) and visibility-graph planners (1.9–4.3 cm estimated goal error), plus a 9.02 m boustrophedon sweep with zero boundary violations.</li>
+                </ul>
+                <div class="plot-thumbs">
+                  <button type="button" class="plot-thumb-btn" data-lightbox-src="../assets/images/projects/rover_octagon_map.png" data-lightbox-title="CSE 276A: 3-Loop EKF-SLAM Octagon Map">
+                    <img src="../assets/images/projects/rover_octagon_map.png" alt="EKF-SLAM octagon map">
+                    <span class="plot-thumb-caption">3-Loop EKF-SLAM Map</span>
+                  </button>
+                  <button type="button" class="plot-thumb-btn" data-lightbox-src="../assets/images/projects/rover_coverage_sweep.png" data-lightbox-title="CSE 276A: 9.02 m Boustrophedon Coverage Run">
+                    <img src="../assets/images/projects/rover_coverage_sweep.png" alt="Coverage sweep trajectory">
+                    <span class="plot-thumb-caption">9.02 m Coverage Sweep</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tech-tag">ROS 2 Jazzy</span>
+              <span class="tech-tag">NumPy</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">AprilTag</span>
+              <span class="tech-tag">Rubik Pi</span>
+            </div>
+            <div class="action-row">
+              <a href="cse276-rover/index.html" class="pill-btn pill-btn--primary">Project Page</a>
+              <a href="https://youtu.be/rYXbL4v2K-0" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-play"></i>SLAM Video</a>
+              <a href="https://youtu.be/2wke1Ui3-yY" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-play"></i>Sweep</a>
+              <a href="https://github.com/lokhandesoham/CSE276Robot" target="_blank" rel="noopener" class="pill-btn"><i class="fab fa-github"></i>Code</a>
+              <button type="button" class="pill-btn" data-toggle-target="details-rover" data-label-closed="Details &amp; Plots" data-label-open="Hide">Details &amp; Plots</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- #04 Spatial-Temporal 3D Object Memory (ERL) -->
+        <article class="project-card" id="erl-vln" data-category="research">
+          <div>
+            <div class="card-banner">
+              <div class="card-banner-chips">
+                <span class="card-id-chip">#04</span>
+              </div>
+              <svg viewBox="0 0 420 176" fill="none" role="img" aria-label="Spatial-temporal 3D object memory with SE(3) registration and CoTracker3">
+                <text x="16" y="21" font-family="var(--font-sans)" font-size="9.5" font-weight="700" fill="var(--ink-muted)">SE(3) REGISTRATION · COTRACKER3</text>
+
+                <g opacity="0.8">
+                  <polygon points="56,64 102,48 140,64 94,80" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 2"/>
+                  <polygon points="56,64 94,80 94,124 56,108" fill="var(--surface)" fill-opacity="0.5" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 2"/>
+                  <polygon points="94,80 140,64 140,108 94,124" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 2"/>
+                  <line x1="94" y1="94" x2="114" y2="94" stroke="var(--accent-warm)" stroke-width="1.8"/>
+                  <line x1="94" y1="94" x2="94" y2="74" stroke="var(--accent-emerald)" stroke-width="1.8"/>
+                  <line x1="94" y1="94" x2="80" y2="104" stroke="var(--accent-indigo)" stroke-width="1.8"/>
+                </g>
+                <text x="66" y="142" font-family="var(--font-sans)" font-size="9" fill="var(--ink-muted)">Pose T(t₀)</text>
+
+                <path d="M106 54 C166 28, 224 38, 286 52" stroke="var(--accent-indigo)" stroke-width="1.7" stroke-dasharray="4 3"/>
+                <path d="M138 78 C188 64, 232 98, 274 86" stroke="var(--accent-warm)" stroke-width="1.8"/>
+                <path d="M120 116 C176 130, 228 118, 286 122" stroke="var(--accent-emerald)" stroke-width="1.7" stroke-dasharray="4 3"/>
+                <rect x="174" y="69" width="66" height="19" rx="9.5" fill="var(--surface)" stroke="var(--accent-indigo-border)" stroke-width="1.2"/>
+                <text x="207" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="8.6" font-weight="700" fill="var(--accent-indigo)">SE(3) ΔT</text>
+
+                <g>
+                  <polygon points="274,60 326,42 368,60 316,78" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="1.7"/>
+                  <polygon points="274,60 316,78 316,128 274,110" fill="var(--surface)" fill-opacity="0.72" stroke="var(--accent-emerald)" stroke-width="1.7"/>
+                  <polygon points="316,78 368,60 368,110 316,128" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="1.7"/>
+                  <line x1="316" y1="92" x2="340" y2="86" stroke="var(--accent-warm)" stroke-width="2"/>
+                  <line x1="316" y1="92" x2="316" y2="68" stroke="var(--accent-emerald)" stroke-width="2"/>
+                  <line x1="316" y1="92" x2="298" y2="104" stroke="var(--accent-indigo)" stroke-width="2"/>
+                  <circle cx="316" cy="92" r="3" fill="var(--ink)"/>
+                </g>
+                <rect x="274" y="144" width="112" height="18" rx="4" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald-border)" stroke-width="1"/>
+                <text x="330" y="156" text-anchor="middle" font-family="var(--font-sans)" font-size="8.8" font-weight="700" fill="var(--accent-emerald)">REGISTERED T(tₖ)</text>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-top">
+                <div class="type-row">
+                  <span class="type-badge type-emerald">3D Vision</span>
+                  <span class="type-badge type-amber">Ongoing · ERL</span>
+                </div>
+                <span class="card-date">Oct 2026 – Present</span>
+              </div>
+
+              <h2 class="card-title">Spatial-Temporal 3D Object Memory &amp; Dynamic Mapping for VLN</h2>
+              <p class="card-venue">Existential Robotics Lab (ERL) · UC San Diego</p>
+
+              <p class="card-summary">
+                Online 3D object retrieval, outlier-robust SE(3) pose registration, and dense point tracking (CoTracker3) to maintain object-level memory in changing indoor environments for vision-language navigation.
+              </p>
+
+              <div class="card-kpi-bar">
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Pose Estimation</div>
+                  <div class="card-kpi-val">Outlier-Robust SE(3)</div>
+                </div>
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Point Tracking</div>
+                  <div class="card-kpi-val">CoTracker3</div>
+                </div>
+              </div>
+
+              <div id="details-erl" class="detail-drawer">
+                <ul>
+                  <li><strong>Object Memory:</strong> Retrieves previously seen 3D objects online and re-registers their SE(3) poses when objects move across visits.</li>
+                  <li><strong>Dynamic Mapping:</strong> Uses dense multi-frame point tracks from CoTracker3 to separate moving objects from static scene geometry.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tech-tag">PyTorch</span>
+              <span class="tech-tag">SE(3)</span>
+              <span class="tech-tag">CoTracker3</span>
+              <span class="tech-tag">3D Retrieval</span>
+              <span class="tech-tag">VLN</span>
+            </div>
+            <div class="action-row">
+              <a href="https://erl.ucsd.edu/" target="_blank" rel="noopener" class="pill-btn"><i class="fa-solid fa-flask"></i>ERL Lab</a>
+              <button type="button" class="pill-btn" data-toggle-target="details-erl" data-label-closed="Details" data-label-open="Hide">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- #05 CARE & 6-DoF Dogfight RL -->
+        <article class="project-card" id="care" data-category="research">
+          <div>
+            <div class="card-banner">
+              <div class="card-banner-chips">
+                <span class="card-id-chip">#05</span>
+              </div>
+              <svg viewBox="0 0 420 176" fill="none" role="img" aria-label="Adaptive Regions of Engagement perimeter defense and 6-DoF interception paths">
+                <text x="16" y="21" font-family="var(--font-sans)" font-size="9.5" font-weight="700" fill="var(--ink-muted)">ADAPTIVE REGIONS OF ENGAGEMENT · 6-DOF</text>
+
+                <circle cx="210" cy="96" r="64" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="5 4"/>
+                <circle cx="210" cy="96" r="42" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+                <circle cx="210" cy="96" r="16" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" stroke-width="1.4"/>
+
+                <line x1="210" y1="96" x2="210" y2="32" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="210" y1="96" x2="154" y2="128" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="210" y1="96" x2="266" y2="128" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+                <path d="M56 54 Q112 58 158 76" stroke="var(--accent-warm)" stroke-width="2" stroke-dasharray="4 2.5"/>
+                <path d="M366 122 Q314 114 266 102" stroke="var(--accent-warm)" stroke-width="2" stroke-dasharray="4 2.5"/>
+                <path d="M188 78 Q174 76 158 76" stroke="var(--accent-emerald)" stroke-width="2.2"/>
+                <path d="M236 104 Q252 104 266 102" stroke="var(--accent-emerald)" stroke-width="2.2"/>
+
+                <polygon points="158,76 168,70 165,78 169,84" fill="var(--accent-emerald)"/>
+                <polygon points="266,102 256,96 259,103 255,109" fill="var(--accent-emerald)"/>
+                <polygon points="210,126 204,136 210,133 216,136" fill="var(--accent)"/>
+
+                <circle cx="56" cy="54" r="4" fill="var(--accent-warm)"/>
+                <circle cx="366" cy="122" r="4" fill="var(--accent-warm)"/>
+
+                <rect x="18" y="146" width="124" height="17" rx="4" fill="var(--accent-amber-soft)" stroke="var(--accent-amber-border)" stroke-width="1"/>
+                <text x="80" y="158" text-anchor="middle" font-family="var(--font-sans)" font-size="8.6" font-weight="700" fill="var(--accent-amber)">ZERO-COMMS ARE</text>
+                <rect x="284" y="146" width="118" height="17" rx="4" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1"/>
+                <text x="343" y="158" text-anchor="middle" font-family="var(--font-sans)" font-size="8.6" font-weight="700" fill="var(--accent)">JSBSIM PPO SELF-PLAY</text>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-top">
+                <div class="type-row">
+                  <span class="type-badge type-amber">Multi-Agent</span>
+                  <span class="type-badge type-indigo">Aerospace RL</span>
+                </div>
+                <span class="card-date">2025 – 2026</span>
+              </div>
+
+              <h2 class="card-title">CARE &amp; 6-DoF Adversarial Dogfight Agents via RL Self-Play</h2>
+              <p class="card-venue">IISc AIRL · Under Review at ICRA 2027</p>
+
+              <p class="card-summary">
+                Decentralized, communication-free perimeter defense planning via Adaptive Regions of Engagement (ARE), plus 6-DoF flight-control dogfight agents trained with PPO self-play and reward shaping in JSBSim.
+              </p>
+
+              <div class="card-kpi-bar">
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Planning</div>
+                  <div class="card-kpi-val">0-Comms ARE</div>
+                </div>
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Simulation</div>
+                  <div class="card-kpi-val">6-DoF JSBSim</div>
+                </div>
+              </div>
+
+              <div id="details-care" class="detail-drawer">
+                <ul>
+                  <li><strong>CARE:</strong> Dynamically partitions multi-agent interception zones via Adaptive Regions of Engagement without inter-agent communication links.</li>
+                  <li><strong>Self-Play RL:</strong> Trained 6-DoF fixed-wing combat policies with PPO self-play and potential-based reward shaping in JSBSim.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tech-tag">PPO</span>
+              <span class="tech-tag">Self-Play RL</span>
+              <span class="tech-tag">JSBSim</span>
+              <span class="tech-tag">6-DoF Control</span>
+              <span class="tech-tag">Multi-Agent</span>
+            </div>
+            <div class="action-row">
+              <a href="../publications/index.html#pub-care" class="pill-btn"><i class="fa-solid fa-file-lines"></i>Publication</a>
+              <button type="button" class="pill-btn" data-toggle-target="details-care" data-label-closed="Details" data-label-open="Hide">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- #06 Flexday AI Multimodal Document VQA -->
+        <article class="project-card" id="flexday" data-category="industry">
+          <div>
+            <div class="card-banner">
+              <div class="card-banner-chips">
+                <span class="card-id-chip">#06</span>
+              </div>
+              <svg viewBox="0 0 420 176" fill="none" role="img" aria-label="Asynchronous YOLOX-DocLayNet layout extraction feeding multimodal LLMs">
+                <text x="16" y="21" font-family="var(--font-sans)" font-size="9.5" font-weight="700" fill="var(--ink-muted)">YOLOX-DOCLAYNET → GROUNDED VLM</text>
+
+                <rect x="26" y="34" width="136" height="122" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                <rect x="38" y="46" width="112" height="22" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+                <text x="44" y="60" font-family="var(--font-sans)" font-size="8" font-weight="700" fill="var(--accent)">TITLE 0.98</text>
+                <rect x="38" y="76" width="54" height="66" rx="3" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="1.4"/>
+                <rect x="46" y="114" width="8" height="20" rx="1.5" fill="var(--accent-emerald)"/>
+                <rect x="59" y="102" width="8" height="32" rx="1.5" fill="var(--accent-emerald)"/>
+                <rect x="72" y="92" width="8" height="42" rx="1.5" fill="var(--accent-emerald)"/>
+                <rect x="100" y="76" width="50" height="66" rx="3" fill="var(--accent-warm-soft)" stroke="var(--accent-warm)" stroke-width="1.4"/>
+                <line x1="106" y1="92" x2="144" y2="92" stroke="var(--accent-warm)" stroke-width="1.4"/>
+                <line x1="106" y1="106" x2="144" y2="106" stroke="var(--accent-warm)" stroke-width="1.4"/>
+                <line x1="106" y1="120" x2="144" y2="120" stroke="var(--accent-warm)" stroke-width="1.4"/>
+
+                <path d="M168 62 H222" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <path d="M168 96 H222" stroke="var(--accent-emerald)" stroke-width="1.8"/>
+                <path d="M168 128 H222" stroke="var(--accent-warm)" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <polygon points="228,96 220,91 220,101" fill="var(--accent-emerald)"/>
+
+                <rect x="234" y="42" width="160" height="106" rx="8" fill="var(--surface)" stroke="var(--accent-indigo-border)" stroke-width="1.5"/>
+                <rect x="246" y="54" width="136" height="20" rx="4" fill="var(--accent-indigo-soft)"/>
+                <text x="314" y="67" text-anchor="middle" font-family="var(--font-sans)" font-size="8.8" font-weight="700" fill="var(--accent-indigo)">MULTIMODAL VQA</text>
+                <text x="248" y="94" font-family="var(--font-sans)" font-size="8.8" fill="var(--ink-muted)">{</text>
+                <text x="256" y="109" font-family="var(--font-sans)" font-size="8.6" fill="var(--ink)">"region": "chart_02",</text>
+                <text x="256" y="123" font-family="var(--font-sans)" font-size="8.6" fill="var(--accent-emerald)">"verified": true</text>
+                <text x="248" y="137" font-family="var(--font-sans)" font-size="8.8" fill="var(--ink-muted)">}</text>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-top">
+                <div class="type-row">
+                  <span class="type-badge type-indigo">Vision + LLM</span>
+                  <span class="type-badge type-neutral">Industry</span>
+                </div>
+                <span class="card-date">Jul 2024 – May 2025</span>
+              </div>
+
+              <h2 class="card-title">Structured Document Extraction &amp; Multimodal VQA</h2>
+              <p class="card-venue">Flexday AI · Software Developer (AI/ML)</p>
+
+              <p class="card-summary">
+                Asynchronous document layout detection pipeline pairing YOLOX-DocLayNet with region-grounded multimodal LLMs for visual question answering on infographic PDFs.
+              </p>
+
+              <div class="card-kpi-bar">
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Layout Detector</div>
+                  <div class="card-kpi-val">YOLOX-DocLayNet</div>
+                </div>
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Runtime</div>
+                  <div class="card-kpi-val">Async Pipeline</div>
+                </div>
+              </div>
+
+              <div id="details-flexday" class="detail-drawer">
+                <ul>
+                  <li><strong>Region Grounding:</strong> Detected tables, charts, and callout boxes with YOLOX-DocLayNet before passing cropped regions to multimodal LLMs.</li>
+                  <li><strong>Async Processing:</strong> Implemented concurrent multi-page ingestion with structured JSON output validation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tech-tag">YOLOX</span>
+              <span class="tech-tag">Multimodal LLMs</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Async</span>
+              <span class="tech-tag">VQA</span>
+            </div>
+            <div class="action-row">
+              <button type="button" class="pill-btn" data-toggle-target="details-flexday" data-label-closed="Details" data-label-open="Hide">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- #07 Airbus Patent Knowledge Graph -->
+        <article class="project-card" id="airbus-kg" data-category="industry">
+          <div>
+            <div class="card-banner">
+              <div class="card-banner-chips">
+                <span class="card-id-chip">#07</span>
+              </div>
+              <svg viewBox="0 0 420 176" fill="none" role="img" aria-label="Aerospace patent knowledge graph built with POS extraction and BERT clustering">
+                <text x="16" y="21" font-family="var(--font-sans)" font-size="9.5" font-weight="700" fill="var(--ink-muted)">AEROSPACE PATENT KNOWLEDGE GRAPH</text>
+
+                <circle cx="98" cy="96" r="42" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="212" cy="94" r="36" fill="var(--accent-indigo-soft)" stroke="var(--accent-indigo-border)" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="326" cy="96" r="42" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald-border)" stroke-width="1" stroke-dasharray="3 3"/>
+
+                <line x1="98" y1="96" x2="212" y2="68" stroke="var(--accent)" stroke-width="1.6"/>
+                <line x1="98" y1="96" x2="212" y2="118" stroke="var(--accent)" stroke-width="1.6"/>
+                <line x1="212" y1="68" x2="326" y2="96" stroke="var(--accent-emerald)" stroke-width="1.6"/>
+                <line x1="212" y1="118" x2="326" y2="96" stroke="var(--accent-emerald)" stroke-width="1.6"/>
+                <line x1="212" y1="68" x2="212" y2="118" stroke="var(--accent-indigo)" stroke-width="1.4" stroke-dasharray="2 2"/>
+
+                <circle cx="98" cy="96" r="20" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+                <text x="98" y="99" text-anchor="middle" font-family="var(--font-sans)" font-size="8.2" font-weight="700" fill="var(--ink)">NP-VP</text>
+
+                <circle cx="212" cy="68" r="15" fill="var(--surface)" stroke="var(--accent-indigo)" stroke-width="1.8"/>
+                <text x="212" y="71" text-anchor="middle" font-family="var(--font-sans)" font-size="7.8" font-weight="700" fill="var(--accent-indigo)">BERT</text>
+
+                <circle cx="212" cy="118" r="15" fill="var(--surface)" stroke="var(--accent-amber)" stroke-width="1.8"/>
+                <text x="212" y="121" text-anchor="middle" font-family="var(--font-sans)" font-size="7.8" font-weight="700" fill="var(--accent-amber)">POS</text>
+
+                <circle cx="326" cy="96" r="20" fill="var(--surface)" stroke="var(--accent-emerald)" stroke-width="2"/>
+                <text x="326" y="99" text-anchor="middle" font-family="var(--font-sans)" font-size="8.2" font-weight="700" fill="var(--ink)">GRAPH</text>
+
+                <rect x="132" y="148" width="156" height="17" rx="4" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+                <text x="210" y="160" text-anchor="middle" font-family="var(--font-sans)" font-size="8.6" font-weight="700" fill="var(--accent)">1,000+ AEROSPACE PATENTS</text>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-top">
+                <div class="type-row">
+                  <span class="type-badge type-teal">NLP · Graphs</span>
+                  <span class="type-badge type-neutral">Airbus</span>
+                </div>
+                <span class="card-date">Jun – Aug 2023</span>
+              </div>
+
+              <h2 class="card-title">Domain-Agnostic Aerospace Patent Knowledge Graph</h2>
+              <p class="card-venue">Airbus · NLP Intern · Bengaluru</p>
+
+              <p class="card-summary">
+                Knowledge graph built from 1,000+ aerospace patents using POS-based NP-PP/NP-VP triplet extraction and BERT keyphrase clustering to map engineering entity relationships.
+              </p>
+
+              <div class="card-kpi-bar">
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Dataset</div>
+                  <div class="card-kpi-val">1,000+ Patents</div>
+                </div>
+                <div class="card-kpi-cell">
+                  <div class="card-kpi-label">Clustering</div>
+                  <div class="card-kpi-val">BERT Keyphrases</div>
+                </div>
+              </div>
+
+              <div id="details-airbus" class="detail-drawer">
+                <ul>
+                  <li><strong>Triplet Extraction:</strong> Applied POS-based NP-PP and NP-VP syntactic patterns to extract technical entities and relations without manual ontology labels.</li>
+                  <li><strong>Keyphrase Clustering:</strong> Grouped related engineering terms using BERT embeddings to merge duplicate graph nodes.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="tech-tag">BERT</span>
+              <span class="tech-tag">Knowledge Graphs</span>
+              <span class="tech-tag">NLP</span>
+              <span class="tech-tag">Python</span>
+            </div>
+            <div class="action-row">
+              <button type="button" class="pill-btn" data-toggle-target="details-airbus" data-label-closed="Details" data-label-open="Hide">Details</button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div class="page__footer">
+    <footer>
+      <ul class="footer-links">
+        <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+        <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+      </ul>
+      <div>&copy; 2026 Kumaran Karthik</div>
+    </footer>
+  </div>
+
+</body>
+</html>

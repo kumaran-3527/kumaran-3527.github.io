@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recovery-Aware DPPO (ECE 285) - Kumaran Karthik</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Top Fixed Navigation -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="../../index.html" class="brand-link">Kumaran Karthik</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="masthead__menu-item selected">
+            <a href="../index.html" class="nav-link">Projects</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../../publications/index.html" class="nav-link">Publications</a>
+          </li>
+          <li class="masthead__menu-item">
+            <a href="../../cv/index.html" class="nav-link">CV</a>
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item">
+            <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle color theme">
+              <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+              <span id="theme-label" class="theme-btn-label">Light</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main class="project-page-wrap">
+
+    <!-- Header & Qualitative Rollout Strip -->
+    <section class="project-hero">
+      <div class="project-hero-body">
+        <div class="type-row">
+          <span class="type-badge type-primary">ECE 285 · UC San Diego</span>
+          <span class="type-badge type-neutral">Diffusion RL</span>
+          <span class="type-badge type-neutral">7-DoF Franka Panda</span>
+        </div>
+        <h1 class="project-title">Recovery-Aware RL Fine-Tuning of Diffusion Policies under Manipulation Disturbances</h1>
+        <div class="project-authors">
+          Akshit Shishodia, <strong>Kumaran Karthik</strong> · Department of Electrical and Computer Engineering, UC San Diego
+        </div>
+        <div class="project-affil">
+          PyTorch · MuJoCo · Robosuite / Robomimic Lift · Oct – Dec 2026
+        </div>
+
+        <div class="action-row">
+          <a href="../../files/Recovery_Aware_RL_Fine_Tuning_of_Diffusion_Policies_under_Manipulation_Disturbances-3.pdf" target="_blank" rel="noopener" class="pill-btn pill-btn--primary">
+            <i class="fa-solid fa-file-pdf"></i>Paper PDF
+          </a>
+          <a href="../../files/main_v5.pdf" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fa-solid fa-display"></i>Slides PDF
+          </a>
+          <a href="https://github.com/Akshit0601/Recovery-Aware-Diffusion-Policy-Finetuning" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fab fa-github"></i>Code
+          </a>
+          <a href="#demo" class="pill-btn">
+            <i class="fa-solid fa-circle-play"></i>Demo Video
+          </a>
+          <a href="../index.html" class="pill-btn">
+            <i class="fa-solid fa-arrow-left"></i>Back to Projects
+          </a>
+        </div>
+      </div>
+
+      <div class="project-hero-banner">
+        <img
+          src="../../assets/images/projects/dppo_demo_filmstrip.png"
+          alt="Qualitative rollout comparison: pretrained policy stalls beside nudged cube while fine-tuned DPPO lifts it"
+          data-lightbox-src="../../assets/images/projects/dppo_demo_filmstrip.png"
+          data-lightbox-title="Held-Out Approach Disturbance (-5.9 cm push): Pretrained (Top) vs. Fine-Tuned DPPO (Bottom)"
+        >
+      </div>
+    </section>
+
+    <!-- Headline Metrics -->
+    <section class="kpi-grid" aria-label="Headline Results">
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Held-Out Pre-Grasp</div>
+        <div class="kpi-tile-val">99.0%</div>
+        <div class="kpi-tile-sub">Up from 89.5% (+9.5 pp, sparse)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Held-Out Approach</div>
+        <div class="kpi-tile-val">84.0%</div>
+        <div class="kpi-tile-sub">Up from 76.5% (+7.5 pp, sparse)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Spatial Grid Gain</div>
+        <div class="kpi-tile-val">+16.0 pp</div>
+        <div class="kpi-tile-sub">70.7% to 86.7% approaching</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Nominal Success</div>
+        <div class="kpi-tile-val">100.0%</div>
+        <div class="kpi-tile-sub">Pareto 94.9 vs. 89.4 pretrained</div>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section class="project-section">
+      <h2>Abstract</h2>
+      <p class="page-lead">
+        Diffusion policies trained only on successful demonstrations can fail when execution deviates from the demonstrated trajectories, such as when an object is displaced mid-grasp. We fine-tune a pretrained 100-step 1D U-Net Diffusion Policy with online reinforcement learning by injecting phase-conditioned object disturbances in simulation and updating the last 10 denoising steps using <strong>Diffusion Policy Policy Optimization (DPPO)</strong> anchored to the base policy via a closed-form KL penalty. Evaluated across 1,000 shared scenarios with held-out disturbances outside the training bounds, both sparse-reward and potential-shaped dense-reward variants improve recovery on every disturbed regime while keeping nominal success at 99–100%. An action-chunk nearest-neighbor analysis shows recovery mostly reuses in-distribution actions to return displaced states onto familiar grasp trajectories.
+      </p>
+    </section>
+
+    <!-- Method -->
+    <section class="project-section">
+      <h2>Method</h2>
+      <div class="contrib-grid">
+        <div class="contrib-card">
+          <h3>1. Nested-MDP Tail Denoising</h3>
+          <p>Models the final 10 DDPM denoising steps (<code>k ∈ {1..10}</code>) as an inner MDP optimized with per-step clipped PPO (<code>ε = 0.1</code>) and shared GAE advantages over 16-step action chunks.</p>
+        </div>
+        <div class="contrib-card">
+          <h3>2. Closed-Form KL Anchor</h3>
+          <p>Regularizes reverse Gaussian transitions toward frozen pretrained weights <code>θ₀</code> (<code>β = 0.01</code>) with KL early stopping, keeping nominal grasp success at 99–100%.</p>
+        </div>
+        <div class="contrib-card">
+          <h3>3. Sparse &amp; Shaped Rewards</h3>
+          <p>Trains on a stratified nominal and phase-conditioned disturbed rollout mix using either a sparse lift reward or potential-based shaping penalizing gripper-cube offset and tilt.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Results (Tabbed Tables from Paper) -->
+    <section class="project-section" data-tab-group="dppo-tables">
+      <h2>Quantitative Results</h2>
+
+      <div class="table-tabs" role="tablist" aria-label="Evaluation tables">
+        <button type="button" class="filter-pill is-active" data-tab-target="dppo-tab-eval">Common Evaluation (N=1,000)</button>
+        <button type="button" class="filter-pill" data-tab-target="dppo-tab-ranges">Disturbance Ranges</button>
+        <button type="button" class="filter-pill" data-tab-target="dppo-tab-setup">Training Setup</button>
+      </div>
+
+      <!-- Table 2: Common Evaluation -->
+      <div id="dppo-tab-eval" class="table-panel is-active">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Regime</th>
+                <th>Pretrained π<sub>θ0</sub></th>
+                <th>Sparse Reward DPPO</th>
+                <th>Dense Reward DPPO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Nominal</td><td>99.0%</td><td><strong>100.0%</strong></td><td>99.0%</td></tr>
+              <tr><td>Train approach</td><td>82.0%</td><td>84.5%</td><td><strong>86.5%</strong></td></tr>
+              <tr><td>Train pre-grasp</td><td>95.0%</td><td><strong>98.5%</strong></td><td><strong>98.5%</strong></td></tr>
+              <tr><td>Held-out approach</td><td>76.5%</td><td><strong>84.0%</strong></td><td>81.5%</td></tr>
+              <tr><td>Held-out pre-grasp</td><td>89.5%</td><td><strong>99.0%</strong></td><td>93.5%</td></tr>
+              <tr><td>Disturbed average</td><td>85.8%</td><td><strong>91.5%</strong></td><td>90.0%</td></tr>
+              <tr class="row-highlight"><td>Pareto score (0.4 Nom + 0.3 HO App + 0.3 HO Pre)</td><td>89.4</td><td><strong>94.9</strong></td><td>92.1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Evaluated on the same 1,000 scenarios (N = 200 per regime, seed 1234). Held-out disturbances are sampled strictly outside the training box.</p>
+      </div>
+
+      <!-- Table 1: Disturbance Ranges -->
+      <div id="dppo-tab-ranges" class="table-panel">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Split</th>
+                <th>Phase</th>
+                <th>Δx (cm)</th>
+                <th>Δy (cm)</th>
+                <th>Δψ</th>
+                <th>Delay (sim steps)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Train (Ξ<sub>train</sub>)</td><td>Approach</td><td>±4</td><td>±4</td><td>±45°</td><td>20</td></tr>
+              <tr><td>Train (Ξ<sub>train</sub>)</td><td>Pre-grasp</td><td>±3</td><td>±2</td><td>±20°</td><td>0</td></tr>
+              <tr><td>Held-out (Ξ<sub>ho</sub>)</td><td>Approach</td><td>±6</td><td>±6</td><td>±90°</td><td>20</td></tr>
+              <tr><td>Held-out (Ξ<sub>ho</sub>)</td><td>Pre-grasp</td><td>±5</td><td>±3</td><td>±35°</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Held-out samples are drawn by rejection so every test disturbance lies outside Ξ<sub>train</sub> in at least one axis.</p>
+      </div>
+
+      <!-- Table 3 & 4: Training Setup -->
+      <div id="dppo-tab-setup" class="table-panel">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Sparse Reward</th>
+                <th>Dense Reward</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Policy &amp; horizons</td><td colspan="2">1D U-Net DDPM (K = 100, T<sub>o</sub> = 2, T<sub>p</sub> = 16, T<sub>a</sub> = 8, fine-tuned k ∈ {1..10})</td></tr>
+              <tr><td>Episodes / iteration (N<sub>ep</sub>)</td><td>50 (40% nom / 60% dist)</td><td>64 (20% nom / 80% dist)</td></tr>
+              <tr><td>Phase ratio (app : pre)</td><td>0.50 : 0.50</td><td>0.75 : 0.25</td></tr>
+              <tr><td>KL early-stopping target</td><td>0.005 (~5.5 epochs/iter)</td><td>0.01 (~9.8 epochs/iter)</td></tr>
+              <tr><td>Iterations / best checkpoint</td><td>100 / iter 90</td><td>82 / iter 60</td></tr>
+              <tr><td>Shared RL params</td><td colspan="2">ε = 0.1, β = 0.01, γ = 0.99, λ = 0.95, actor LR 3×10<sup>-6</sup>, critic LR 3×10<sup>-4</sup>, 16 envs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Figures -->
+    <section class="project-section">
+      <h2>Figures (Click to Enlarge)</h2>
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/dppo_heatmap_approach.png" alt="Spatial recovery heatmaps for approaching disturbances" data-lightbox-src="../../assets/images/projects/dppo_heatmap_approach.png" data-lightbox-title="Approaching Disturbances Spatial Recovery (±6 cm grid)">
+          <figcaption><strong>Approaching Spatial Heatmaps (±6 cm):</strong> Mean recovery rises from 70.7% to 86.7% (sparse, +16.0 pp) and 81.3% (dense, +10.7 pp), with gains concentrated outside the training box.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/dppo_heatmap_pregrasp.png" alt="Spatial recovery heatmaps for pre-grasp disturbances" data-lightbox-src="../../assets/images/projects/dppo_heatmap_pregrasp.png" data-lightbox-title="Pre-Grasp Disturbances Spatial Recovery (±5 × ±4 cm grid)">
+          <figcaption><strong>Pre-Grasp Spatial Heatmaps (±5 × ±4 cm):</strong> Mean recovery rises from 90.7% to 94.7% (sparse) and 92.0% (dense).</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/dppo_action_ood.png" alt="Action-chunk nearest-neighbor distance to nominal bank" data-lightbox-src="../../assets/images/projects/dppo_action_ood.png" data-lightbox-title="Action-Chunk Distance to Nominal Bank (N = 400 held-out episodes)">
+          <figcaption><strong>Action-Distribution Analysis:</strong> Only 7.8% of fine-tuned post-disturbance chunks on OOD poses exceed the nominal p<sub>95</sub> band, showing recovery relies mostly on in-distribution actions.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="../../assets/images/projects/dppo_franka_lift.png" alt="Robosuite Lift environment with 7-DoF Franka Panda" data-lightbox-src="../../assets/images/projects/dppo_franka_lift.png" data-lightbox-title="Robosuite / Robomimic Lift Task (7-DoF Franka Panda)">
+          <figcaption><strong>Task Setup:</strong> 7-DoF Franka Panda in Robosuite Lift observing 38-D state histories and executing 8-step chunks of 7-D end-effector actions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Embedded YouTube Demo Video -->
+    <section id="demo" class="project-section">
+      <h2>Demo Video</h2>
+      <div class="video-card video-single">
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/nd6dG48eIM4"
+            title="Recovery-Aware DPPO Demo: Pretrained vs. RL Fine-Tuned"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-caption">
+          <span>Held-out approach disturbance (-5.9 cm push): Pretrained stalls vs. DPPO lifts at step 87</span>
+          <a href="https://youtu.be/nd6dG48eIM4" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <div class="page__footer">
+    <footer>
+      <ul class="footer-links">
+        <li><a href="mailto:kukarthik@ucsd.edu"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+        <li><a href="https://github.com/kumaran-3527" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kumaran-karthik-91b881213/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+      </ul>
+      <div>&copy; 2026 Kumaran Karthik</div>
+    </footer>
+  </div>
+
+</body>
+</html>
